@@ -1,0 +1,26 @@
+const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "/api";
+
+async function request(path, options = {}) {
+  const response = await fetch(`${API_BASE}${path}`, {
+    ...options,
+    headers: {
+      Accept: "application/json",
+      ...options.headers
+    }
+  });
+
+  if (!response.ok) {
+    throw await toApiError(response);
+  }
+  return response.status === 204 ? null : response.json();
+}
+
+export const orderApi = {
+  list: ({ signal } = {}) => request("/orders", { signal }),
+  get: (id, { signal } = {}) => request(`/orders/${id}`, { signal }),
+  create: (draft) => request("/orders", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(draft)
+  })
+};

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Coffee Shop</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="scripts/order.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Coffee shop in University</h1>
+      <nav aria-label="Main Navigation">
+        <a href="#menu">Beverage list</a>
+        <a href="#order">Order Beverage</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="menu" aria-labelledby="menu-title">
+        <h2 id="menu-title">Today Beverage</h2>
+
+        <!-- ใช้ .menu-grid ที่คุณเตรียมไว้ใน CSS -->
+        <div class="menu-grid">
+          <article class="drink-card">
+            <img src="images/iced-latte.jpg" alt="Iced Latte">
+            <div class="drink-card-body">
+              <h3>Cold Latte</h3>
+              <p>Espresso Milk and Ice</p>
+              <p class="price">65 Baht</p>
+              <a href="#order">Iced Latte</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- แยกส่วนรายละเอียดและตารางราคาออกมาไว้นอกการ์ด -->
+        <div class="menu-details">
+          <h3>Ingredient</h3>
+          <ul>
+            <li>Espresso 2 Shot</li>
+            <li>Cold Water</li>
+            <li>Ice</li>
+          </ul>
+
+          <h3>How to get a drink</h3>
+          <ol>
+            <li>Check queue on screen</li>
+            <li>Notify the cup owner to barista</li>
+            <li>Check your drink and sweet level before serve</li>
+          </ol>
+
+          <table>
+            <caption>Price is up to size</caption>
+            <thead>
+              <tr>
+                <th scope="col">Beverage have</th>
+                <th scope="col">Hot</th>
+                <th scope="col">Cold</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Americano</th>
+                <td>50 Baht</td>
+                <td>55 Baht</td>
+              </tr>
+              <tr>
+                <th scope="row">Latte</th>
+                <td>60 Baht</td>
+                <td>65 Baht</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="order" aria-labelledby="order-title">
+        <h2 id="order-title">Order Beverage</h2>
+        <form action="/orders" method="post">
+          <div class="field">
+            <label for="customer-name">Customer of that beverage</label>
+            <input id="customer-name" name="customerName" type="text" required>
+          </div>
+
+          <div class="field">
+            <label for="drink">Beverage</label>
+            <select id="drink" name="drinkId" required>
+              <option value="">Select the beverage</option>
+              <option value="americano-iced">Cold Americano</option>
+              <option value="latte-iced">Iced Latte</option>
+            </select>
+          </div>
+
+          <fieldset>
+            <legend>Sweet Level</legend>
+            <label><input type="radio" name="sweetness" value="0">Not Sweet</label>
+            <label><input type="radio" name="sweetness" value="50">Mild Sweet</label>
+            <label><input type="radio" name="sweetness" value="100">Sweet</label>
+          </fieldset>
+
+          <button type="submit">Order Now</button>
+        </form>
+
+        <button id="submit-order" type="button">Confirm Purchase</button>
+        <p id="order-status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <hr>
+    <footer>Open from Monday - Friday<br>Time: 07:30 - 16:30</footer>
+  </body>
+</html>
