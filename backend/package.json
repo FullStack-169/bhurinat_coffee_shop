@@ -1,7 +1,7 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "description": "University Coffee Shop API",
+  "description": "Mr. X-presso Coffee API",
   "main": "src/server.js",
   "scripts": {
     "dev": "node --watch src/server.js",

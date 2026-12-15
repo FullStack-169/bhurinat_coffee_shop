@@ -65,10 +65,17 @@ export default function App() {
   const [orders, setOrders] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [theme, setTheme] = useState('light');
+  const [showBgGuard, setShowBgGuard] = useState(() => window.innerWidth > 1420);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
+
+  useEffect(() => {
+    const handleResize = () => setShowBgGuard(window.innerWidth > 1420);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -105,7 +112,7 @@ export default function App() {
 
   return (
     <>
-      <header className="site-header">
+      <header className="site-header" style={{ position: 'relative', zIndex: 1 }}>
         <h1 style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
           <img
             src="/mr-x.png"
@@ -135,7 +142,26 @@ export default function App() {
         </div>
       </header>
 
-      <main>
+      {/* Mr. X ตัวใหญ่ยืนเฝ้าหน้าร้านตรง Background ขวามือ (ซ่อนอัตโนมัติเมื่อ Zoom เข้าหรือจอแคบ) */}
+      {showBgGuard && (
+        <img
+          src="/mr-x.png"
+          alt=""
+          aria-hidden="true"
+          style={{
+            position: 'fixed',
+            right: '2rem',
+            bottom: '0',
+            height: '460px',
+            width: 'auto',
+            opacity: theme === 'light' ? 0.9 : 0.85,
+            pointerEvents: 'none',
+            zIndex: 0
+          }}
+        />
+      )}
+
+      <main style={{ position: 'relative', zIndex: 1 }}>
         <div id="menu">
           <DrinkList drinks={MENU_DRINKS} onSelect={handleSelectDrink} />
 
@@ -247,8 +273,8 @@ export default function App() {
         </section>
       </main>
 
-      <hr />
-      <footer className="store-footer" style={{ marginTop: '2.5rem' }}>
+      <hr style={{ position: 'relative', zIndex: 1 }} />
+      <footer className="store-footer" style={{ position: 'relative', zIndex: 1, marginTop: '2.5rem' }}>
         <div
           style={{
             maxWidth: '960px',

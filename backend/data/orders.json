@@ -1,4 +1,25 @@
 {
-  "nextQueueNumber": 4,
-  "orders": []
+  "nextQueueNumber": 6,
+  "orders": [
+    {
+      "id": 4,
+      "customerName": "Mr. X",
+      "drinkId": "latte-iced",
+      "drinkName": "Hot Latte",
+      "temperature": "Hot",
+      "sweetness": "100",
+      "price": 60,
+      "createdAt": "2026-12-15T15:45:37.873Z"
+    },
+    {
+      "id": 5,
+      "customerName": "Mr. X",
+      "drinkId": "latte-iced",
+      "drinkName": "Cold Latte",
+      "temperature": "Cold",
+      "sweetness": "100",
+      "price": 65,
+      "createdAt": "2026-12-15T15:45:46.042Z"
+    }
+  ]
 }
