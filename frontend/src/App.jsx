@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import DrinkList from './components/DrinkList';
 import OrderForm from './components/OrderForm';
+import { orderApi } from './api/orderApi';
 
 const MENU_DRINKS = [
   {
@@ -19,7 +20,7 @@ const MENU_DRINKS = [
     description: 'Espresso 2 Shot, Cold Water and Ice',
     hotPrice: 50,
     price: 55,
-    image: '/images/iced-latte.jpg'
+    image: '/images/americano.jpg'
   },
   {
     id: 'cappuccino-iced',
@@ -28,7 +29,7 @@ const MENU_DRINKS = [
     description: 'Espresso, Steamed Milk and Milk Foam',
     hotPrice: 60,
     price: 65,
-    image: '/images/iced-latte.jpg'
+    image: '/images/cappuccino.jpg'
   },
   {
     id: 'mocha-iced',
@@ -37,7 +38,7 @@ const MENU_DRINKS = [
     description: 'Espresso, Rich Cocoa and Milk',
     hotPrice: 65,
     price: 70,
-    image: '/images/iced-latte.jpg'
+    image: '/images/mocha.jpg'
   },
   {
     id: 'matcha-latte',
@@ -46,7 +47,7 @@ const MENU_DRINKS = [
     description: 'Premium Matcha Green Tea and Milk',
     hotPrice: 65,
     price: 70,
-    image: '/images/iced-latte.jpg'
+    image: '/images/matcha-latte.jpg'
   },
   {
     id: 'thai-tea',
@@ -55,14 +56,13 @@ const MENU_DRINKS = [
     description: 'Classic Thai Tea, Milk and Ice',
     hotPrice: 50,
     price: 55,
-    image: '/images/iced-latte.jpg'
+    image: '/images/thai-milk-tea.jpg'
   }
 ];
 
 export default function App() {
   const [selectedDrinkId, setSelectedDrinkId] = useState('');
   const [orders, setOrders] = useState([]);
-  const [nextQueueNumber, setNextQueueNumber] = useState(1);
   const [searchQuery, setSearchQuery] = useState('');
   const [theme, setTheme] = useState('light');
 
@@ -70,31 +70,29 @@ export default function App() {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
+  useEffect(() => {
+    const controller = new AbortController();
+    orderApi.list({ signal: controller.signal })
+      .then((data) => setOrders(data))
+      .catch((err) => {
+        if (err.name !== 'AbortError') console.error('Failed to load orders:', err);
+      });
+    return () => controller.abort();
+  }, []);
+
   function handleSelectDrink(drinkId) {
     setSelectedDrinkId(drinkId);
     document.getElementById('order')?.scrollIntoView({ behavior: 'smooth' });
   }
 
   async function handleCreateOrder(normalizedDraft) {
-    const drink = MENU_DRINKS.find((d) => d.id === normalizedDraft.drinkId);
-    const finalPrice = drink
-      ? (normalizedDraft.temperature === 'Hot' ? drink.hotPrice : drink.price)
-      : 0;
-
-    const newOrder = {
-      id: nextQueueNumber,
-      customerName: normalizedDraft.customerName,
-      drinkName: drink ? `${normalizedDraft.temperature} ${drink.name}` : normalizedDraft.drinkId,
-      price: finalPrice,
-      sweetness: normalizedDraft.sweetness
-    };
-
-    setOrders((prev) => [...prev, newOrder]);
-    setNextQueueNumber((n) => n + 1);
-    return newOrder;
+    const created = await orderApi.create(normalizedDraft);
+    setOrders((prev) => [...prev, created]);
+    return created;
   }
 
-  function handleCompleteOrder(orderId) {
+  async function handleCompleteOrder(orderId) {
+    await orderApi.remove(orderId);
     setOrders((prev) => prev.filter((order) => order.id !== orderId));
   }
 

@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "/api";
+const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:3000/api";
 
 async function request(path, options = {}) {
   const response = await fetch(`${API_BASE}${path}`, {
@@ -10,7 +10,10 @@ async function request(path, options = {}) {
   });
 
   if (!response.ok) {
-    throw await toApiError(response);
+    const data = await response.json().catch(() => ({}));
+    const err = new Error(data.message || `Request failed (${response.status})`);
+    err.fields = data.fields;
+    throw err;
   }
   return response.status === 204 ? null : response.json();
 }
@@ -22,5 +25,8 @@ export const orderApi = {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(draft)
+  }),
+  remove: (id) => request(`/orders/${id}`, {
+    method: "DELETE"
   })
 };
