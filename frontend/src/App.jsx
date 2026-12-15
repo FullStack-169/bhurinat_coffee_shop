@@ -106,7 +106,20 @@ export default function App() {
   return (
     <>
       <header className="site-header">
-        <h1>Coffee shop in University</h1>
+        <h1 style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+          <img
+            src="/mr-x.png"
+            alt="Mr. X-presso"
+            style={{
+              height: '42px',
+              width: '36px',
+              borderRadius: '8px',
+              objectFit: 'cover',
+              objectPosition: 'top'
+            }}
+          />
+          Mr. X-presso Coffee
+        </h1>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
           <nav aria-label="Main Navigation">
             <a href="#menu">Beverage list</a>
@@ -235,9 +248,53 @@ export default function App() {
       </main>
 
       <hr />
-      <footer>
-        Open from Monday - Friday<br />
-        Time: 07:30 - 16:30
+      <footer className="store-footer" style={{ marginTop: '2.5rem' }}>
+        <div
+          style={{
+            maxWidth: '960px',
+            margin: '0 auto',
+            padding: '1.25rem 1.5rem',
+            borderRadius: '12px',
+            border: '1px solid var(--border-color, rgba(128,128,128,0.25))',
+            backgroundColor: 'var(--card-bg, rgba(128,128,128,0.06))',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '1rem'
+          }}
+        >
+          <div>
+            <strong style={{ fontSize: '1.05rem' }}>🕒 Store Hours — Mr. X-presso Coffee</strong>
+            <div style={{ marginTop: '0.35rem', opacity: 0.9 }}>
+              <strong>Open:</strong> Monday – Friday &nbsp;|&nbsp; <strong>Time:</strong> 07:30 – 16:30
+            </div>
+            <div style={{ marginTop: '0.2rem', opacity: 0.75, fontSize: '0.9rem' }}>
+              <strong>Closed:</strong> Saturday – Sunday &amp; University Holidays
+            </div>
+          </div>
+
+          {(() => {
+            const now = new Date();
+            const day = now.getDay(); // 0 = Sun, 6 = Sat
+            const mins = now.getHours() * 60 + now.getMinutes();
+            const isOpen = day >= 1 && day <= 5 && mins >= 7 * 60 + 30 && mins < 16 * 60 + 30;
+            return (
+              <span
+                style={{
+                  padding: '0.4rem 0.85rem',
+                  borderRadius: '999px',
+                  fontWeight: 600,
+                  fontSize: '0.9rem',
+                  backgroundColor: isOpen ? 'rgba(46, 194, 126, 0.18)' : 'rgba(224, 27, 36, 0.15)',
+                  color: isOpen ? '#2ec27e' : '#e01b24'
+                }}
+              >
+                {isOpen ? '🟢 Open Now' : '🔴 Closed Now'}
+              </span>
+            );
+          })()}
+        </div>
       </footer>
     </>
   );
