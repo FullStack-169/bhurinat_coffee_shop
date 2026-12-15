@@ -1,7 +1,5 @@
 # I don't drink coffee.
 
----
-
 # 🎩☕ Mr. X-presso Coffee
 
 A full-stack coffee shop ordering and queue management web application built with **React (Vite)** and **Node.js + Express v5**, styled with a clean **GNOME Adwaita** aesthetic (Light & Dark themes) and a *Resident Evil* "Mr. X" theme.
