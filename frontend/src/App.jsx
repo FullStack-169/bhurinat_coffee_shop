@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import DrinkList from './components/DrinkList';
 import OrderForm from './components/OrderForm';
 
@@ -7,7 +7,7 @@ const MENU_DRINKS = [
     id: 'latte-iced',
     name: 'Latte',
     category: 'Coffee',
-    description: 'Espresso Milk and Ice',
+    description: 'Espresso, Milk and Ice',
     hotPrice: 60,
     price: 65,
     image: '/images/iced-latte.jpg'
@@ -20,6 +20,42 @@ const MENU_DRINKS = [
     hotPrice: 50,
     price: 55,
     image: '/images/iced-latte.jpg'
+  },
+  {
+    id: 'cappuccino-iced',
+    name: 'Cappuccino',
+    category: 'Coffee',
+    description: 'Espresso, Steamed Milk and Milk Foam',
+    hotPrice: 60,
+    price: 65,
+    image: '/images/iced-latte.jpg'
+  },
+  {
+    id: 'mocha-iced',
+    name: 'Mocha',
+    category: 'Coffee',
+    description: 'Espresso, Rich Cocoa and Milk',
+    hotPrice: 65,
+    price: 70,
+    image: '/images/iced-latte.jpg'
+  },
+  {
+    id: 'matcha-latte',
+    name: 'Matcha Latte',
+    category: 'Non-Coffee',
+    description: 'Premium Matcha Green Tea and Milk',
+    hotPrice: 65,
+    price: 70,
+    image: '/images/iced-latte.jpg'
+  },
+  {
+    id: 'thai-tea',
+    name: 'Thai Milk Tea',
+    category: 'Non-Coffee',
+    description: 'Classic Thai Tea, Milk and Ice',
+    hotPrice: 50,
+    price: 55,
+    image: '/images/iced-latte.jpg'
   }
 ];
 
@@ -27,6 +63,12 @@ export default function App() {
   const [selectedDrinkId, setSelectedDrinkId] = useState('');
   const [orders, setOrders] = useState([]);
   const [nextQueueNumber, setNextQueueNumber] = useState(1);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [theme, setTheme] = useState('light');
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
 
   function handleSelectDrink(drinkId) {
     setSelectedDrinkId(drinkId);
@@ -56,16 +98,30 @@ export default function App() {
     setOrders((prev) => prev.filter((order) => order.id !== orderId));
   }
 
+  const filteredOrders = orders.filter((order) =>
+    order.customerName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    order.drinkName.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   const totalAmount = orders.reduce((sum, item) => sum + item.price, 0);
 
   return (
     <>
       <header className="site-header">
         <h1>Coffee shop in University</h1>
-        <nav aria-label="Main Navigation">
-          <a href="#menu">Beverage list</a>
-          <a href="#order">Order Beverage</a>
-        </nav>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+          <nav aria-label="Main Navigation">
+            <a href="#menu">Beverage list</a>
+            <a href="#order">Order Beverage</a>
+          </nav>
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+          >
+            {theme === 'light' ? '🌙 Dark' : '☀️ Light'}
+          </button>
+        </div>
       </header>
 
       <main>
@@ -73,25 +129,25 @@ export default function App() {
           <DrinkList drinks={MENU_DRINKS} onSelect={handleSelectDrink} />
 
           <div className="menu-details">
-            <h3>Ingredient</h3>
+            <h3>Our Ingredients</h3>
             <ul>
-              <li>Espresso 2 Shot</li>
-              <li>Cold Water</li>
-              <li>Ice</li>
+              <li>100% Arabica Espresso (2 Shots)</li>
+              <li>Fresh Pasteurized Milk &amp; Rich Cocoa</li>
+              <li>Premium Uji Matcha &amp; Classic Thai Tea Leaves</li>
             </ul>
 
-            <h3>How to get a drink</h3>
+            <h3>How to Order &amp; Pick Up</h3>
             <ol>
-              <li>Check queue on screen</li>
-              <li>Notify the cup owner to barista</li>
-              <li>Check your drink and sweet level before serve</li>
+              <li>Select your drink, temperature, and sweetness level below</li>
+              <li>Check your queue number on the Current Queue screen</li>
+              <li>Verify your drink and sweetness level before pickup</li>
             </ol>
 
             <table>
-              <caption>Price is up to size</caption>
+              <caption>Price by Temperature</caption>
               <thead>
                 <tr>
-                  <th scope="col">Beverage have</th>
+                  <th scope="col">Beverage</th>
                   <th scope="col">Hot</th>
                   <th scope="col">Cold</th>
                 </tr>
@@ -106,6 +162,26 @@ export default function App() {
                   <th scope="row">Latte</th>
                   <td>60 Baht</td>
                   <td>65 Baht</td>
+                </tr>
+                <tr>
+                  <th scope="row">Cappuccino</th>
+                  <td>60 Baht</td>
+                  <td>65 Baht</td>
+                </tr>
+                <tr>
+                  <th scope="row">Mocha</th>
+                  <td>65 Baht</td>
+                  <td>70 Baht</td>
+                </tr>
+                <tr>
+                  <th scope="row">Matcha Latte</th>
+                  <td>65 Baht</td>
+                  <td>70 Baht</td>
+                </tr>
+                <tr>
+                  <th scope="row">Thai Milk Tea</th>
+                  <td>50 Baht</td>
+                  <td>55 Baht</td>
                 </tr>
               </tbody>
             </table>
@@ -122,12 +198,22 @@ export default function App() {
 
           {orders.length > 0 && (
             <div style={{ marginTop: '2rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
                 <h3>Current Queue ({orders.length})</h3>
                 <span className="price">Total: {totalAmount} Baht</span>
               </div>
+
+              <div className="field" style={{ marginTop: '0.75rem' }}>
+                <input
+                  type="text"
+                  placeholder="🔍 Search customer or drink in queue..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+              </div>
+
               <ul className="queue-list">
-                {orders.map((order) => (
+                {filteredOrders.map((order) => (
                   <li key={order.id} className="queue-item">
                     <span>
                       <strong>#{order.id} {order.customerName}</strong> — {order.drinkName} (Sweet: {order.sweetness}%)

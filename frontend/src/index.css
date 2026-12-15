@@ -13,6 +13,18 @@
   --gnome-shadow: 0 2px 6px rgba(0, 0, 0, 0.06), 0 0 1px rgba(0, 0, 0, 0.12);
 }
 
+/* GNOME Adwaita Dark Theme */
+[data-theme="dark"] {
+  --gnome-bg: #242424;
+  --gnome-card: #303030;
+  --gnome-header: #1e1e1e;
+  --gnome-surface-alt: #383838;
+  --gnome-ink: #ffffff;
+  --gnome-ink-muted: #b0b0b0;
+  --gnome-line: rgba(255, 255, 255, 0.12);
+  --gnome-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -83,6 +95,21 @@ main, footer {
 .site-header nav a:hover {
   background: var(--gnome-card);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.theme-toggle {
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--gnome-card);
+  color: var(--gnome-ink);
+  border: 1px solid var(--gnome-line);
+  font-size: 0.85rem;
+}
+
+.theme-toggle:hover {
+  background: var(--gnome-surface-alt);
+  color: var(--gnome-ink);
 }
 
 .drink-grid {
